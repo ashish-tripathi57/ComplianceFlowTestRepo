@@ -20,3 +20,9 @@
       conn = sqlite3.connect("users.db")
       # Dynamic SQL execution
       conn.execute("SELECT * FROM users WHERE id=" + str(user_id))
+
+  def create_session(user_id):
+      # Insecure session token - predictable and not cryptographically random
+      import time
+      token = hashlib.md5(f"{user_id}-{int(time.time())}".encode()).hexdigest()
+      return token
